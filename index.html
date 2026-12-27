@@ -5553,11 +5553,28 @@ window.resultsCurrentMonth = targetMonth;
   document.getElementById("resultsHitRate").textContent = (predictionCount ? (hitCount / predictionCount * 100).toFixed(1) : "0.0") + "%";
 
   const characterOrder = ["DOKOりん", "DOKOめぐ", "DOKOれお", "DOKOなぎ"];
-  const characterMeta = {
-    "DOKOりん": { image:"images/dokorin.webp", color:"#e91e78" },
-    "DOKOめぐ": { image:"images/dokomegu.webp", color:"#f39a00" },
-    "DOKOれお": { image:"images/dokoreo.webp", color:"#1686df" },
-    "DOKOなぎ": { image:"images/dokonagi.webp", color:"#9224a8" }
+ 
+   const characterMeta = {
+    "DOKOりん": {
+      label: "スタッフA",
+      image:"images/dokorin.webp",
+      color:"#e91e78"
+    },
+    "DOKOめぐ": {
+      label: "スタッフB",
+      image:"images/dokomegu.webp",
+      color:"#f39a00"
+    },
+    "DOKOれお": {
+      label: "スタッフC",
+      image:"images/dokoreo.webp",
+      color:"#1686df"
+    },
+    "DOKOなぎ": {
+      label: "スタッフD",
+      image:"images/dokonagi.webp",
+      color:"#9224a8"
+    }
   };
   const esc = value => escapeHtml(String(value == null ? "" : value));
   const charTotals = {};
@@ -5574,7 +5591,7 @@ window.resultsCurrentMonth = targetMonth;
       const rate = data.prediction ? (data.hit / data.prediction * 100).toFixed(1) : "0.0";
       const meta = characterMeta[name];
       return '<div class="results-character-row">' +
-        '<div class="results-character-name"><img src="'+meta.image+'" alt="'+name+'"><span style="background:'+meta.color+'">'+name+'</span></div>' +
+       '<div class="results-character-name"><img src="'+meta.image+'" alt="'+meta.label+'"><span style="background:'+meta.color+'">'+meta.label+'</span></div>' +
         '<div class="metric">予想<strong>'+data.prediction+'R</strong></div>' +
         '<div class="metric">的中<strong>'+data.hit+'R</strong></div>' +
         '<div class="metric rate">的中率<strong>'+rate+'%</strong></div>' +
@@ -5601,7 +5618,7 @@ window.resultsCurrentMonth = targetMonth;
         const cp=Number(d.predictionRaces)||0, ch=Number(d.hitRaces)||0;
         const cr=cp ? (ch/cp*100).toFixed(1) : "0.0";
         const meta=characterMeta[name];
-        return '<div class="results-event-character"><span class="name" style="background:'+meta.color+'">'+name+'</span><div class="numbers">予想　<strong>'+cp+'R</strong><br>的中　<strong>'+ch+'R</strong></div><div class="rate">'+cr+'%</div></div>';
+        return '<div class="results-event-character"><span class="name" style="background:'+meta.color+'">'+meta.label+'</span><div class="numbers">予想　<strong>'+cp+'R</strong><br>的中　<strong>'+ch+'R</strong></div><div class="rate">'+cr+'%</div></div>';
       }).join("");
       return '<div class="results-event-card"><div class="results-event-top"><div class="results-event-heading"><div class="results-event-name">'+esc(group.venue)+'</div><div class="results-event-period">'+esc(formatResultsPeriod(group.startDate,group.endDate))+'</div></div><div class="results-event-total"><div class="results-event-total-title">開催合計</div><div class="results-event-total-values"><div>予想<strong>'+p+'R</strong></div><div>的中<strong>'+h+'R</strong></div><div>的中率<strong>'+rate+'%</strong></div></div></div></div><div class="results-event-characters">'+cards+'</div></div>';
     }).join("");
@@ -5617,7 +5634,7 @@ window.resultsCurrentMonth = targetMonth;
   } else {
     const rows = monthHitRaces.map(item => {
       const meta = characterMeta[item.characterName] || {color:"#777"};
-      return '<tr><td>★</td><td>'+esc(item.venue)+'</td><td>'+esc(formatResultsDate(item.date))+'</td><td>'+esc(item.race)+'R</td><td><span class="results-hit-character" style="background:'+meta.color+'">'+esc(item.characterName || "未登録")+'</span></td><td>'+esc(item.prediction)+'</td><td class="results-hit-payout">'+esc(item.payout)+'</td></tr>';
+      return '<tr><td>★</td><td>'+esc(item.venue)+'</td><td>'+esc(formatResultsDate(item.date))+'</td><td>'+esc(item.race)+'R</td><td><span class="results-hit-character" style="background:'+meta.color+'">'+esc(characterMeta[item.characterName]?.label || "未登録")+'</span></td><td>'+esc(item.prediction)+'</td><td class="results-hit-payout">'+esc(item.payout)+'</td></tr>';
     }).join("");
     hitRaceList.innerHTML = '<div class="results-hit-table-wrap"><table class="results-hit-table"><thead><tr><th></th><th>開催名</th><th>日付</th><th>レース</th><th>予想者</th><th>予想</th><th>配当（当日）</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
   }
