@@ -4732,11 +4732,11 @@ function renderPredictionDetail(schedule, targetDate, selectedRaceNumber) {
     return;
   }
 
-  const characters = [
-    {name:"DOKOりん",color:"#e91e78",bg:"#fff0f6",border:"#f7b4d2",honmei:["honmei","main","honmeiText"],taikou:["taikou","second","taikouText"],ana:["ana","third","anaText"]},
-    {name:"DOKOめぐ",color:"#f39800",bg:"#fff7e8",border:"#ffd98a",honmei:["megHonmei","dokoMegHonmei","honmeiMeg","honmei"],taikou:["megTaikou","dokoMegTaikou","taikouMeg","taikou"],ana:["megAna","dokoMegAna","anaMeg","ana"]},
-    {name:"DOKOれお",color:"#1685e8",bg:"#eef7ff",border:"#acd7ff",honmei:["reoHonmei","dokoReoHonmei","honmeiReo","honmei"],taikou:["reoTaikou","dokoReoTaikou","taikouReo","taikou"],ana:["reoAna","dokoReoAna","anaReo","ana"]},
-    {name:"DOKOなぎ",color:"#a323bd",bg:"#fbf0ff",border:"#e3b7f2",honmei:["nagiHonmei","dokoNagiHonmei","honmeiNagi","honmei"],taikou:["nagiTaikou","dokoNagiTaikou","taikouNagi","taikou"],ana:["nagiAna","dokoNagiAna","anaNagi","ana"]}
+    const characters = [
+    {name:"DOKOりん",label:"スタッフA",color:"#e91e78",bg:"#fff0f6",border:"#f7b4d2",honmei:["honmei","main","honmeiText"],taikou:["taikou","second","taikouText"],ana:["ana","third","anaText"]},
+    {name:"DOKOめぐ",label:"スタッフB",color:"#f39800",bg:"#fff7e8",border:"#ffd98a",honmei:["megHonmei","dokoMegHonmei","honmeiMeg","honmei"],taikou:["megTaikou","dokoMegTaikou","taikouMeg","taikou"],ana:["megAna","dokoMegAna","anaMeg","ana"]},
+    {name:"DOKOれお",label:"スタッフC",color:"#1685e8",bg:"#eef7ff",border:"#acd7ff",honmei:["reoHonmei","dokoReoHonmei","honmeiReo","honmei"],taikou:["reoTaikou","dokoReoTaikou","taikouReo","taikou"],ana:["reoAna","dokoReoAna","anaReo","ana"]},
+    {name:"DOKOなぎ",label:"スタッフD",color:"#a323bd",bg:"#fbf0ff",border:"#e3b7f2",honmei:["nagiHonmei","dokoNagiHonmei","honmeiNagi","honmei"],taikou:["nagiTaikou","dokoNagiTaikou","taikouNagi","taikou"],ana:["nagiAna","dokoNagiAna","anaNagi","ana"]}
   ];
 
   function characterName(row) {
@@ -4805,7 +4805,7 @@ function renderPredictionDetail(schedule, targetDate, selectedRaceNumber) {
         : '<div class="prediction-values" style="'+style+'"><div class="prediction-detail-empty">このキャラクターの予想はありません。</div></div>';
 
       return '<section style="margin-bottom:12px;padding:10px;border:1px solid '+ch.border+';border-radius:10px;background:'+ch.bg+';">'+
-        '<div style="margin-bottom:8px;color:'+ch.color+';font-size:16px;font-weight:900;">'+ch.name+'</div>'+
+        '<div style="margin-bottom:8px;color:'+ch.color+';font-size:16px;font-weight:900;">'+ch.label+'</div>'+
         valueHtml+'</section>';
     }).join("");
 
