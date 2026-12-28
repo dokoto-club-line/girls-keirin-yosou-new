@@ -4302,11 +4302,11 @@ function renderTodayPredictions(predictions) {
     return;
   }
 
-  const characters = [
-    { name: "DOKOりん", color: "#e91e78", bg: "#fff0f6", border: "#f7b4d2" },
-    { name: "DOKOめぐ", color: "#f39800", bg: "#fff7e8", border: "#ffd98a" },
-    { name: "DOKOれお", color: "#1685e8", bg: "#eef7ff", border: "#acd7ff" },
-    { name: "DOKOなぎ", color: "#a323bd", bg: "#fbf0ff", border: "#e3b7f2" }
+    const characters = [
+    { name: "DOKOりん", label: "スタッフA", color: "#e91e78", bg: "#fff0f6", border: "#f7b4d2" },
+    { name: "DOKOめぐ", label: "スタッフB", color: "#f39800", bg: "#fff7e8", border: "#ffd98a" },
+    { name: "DOKOれお", label: "スタッフC", color: "#1685e8", bg: "#eef7ff", border: "#acd7ff" },
+    { name: "DOKOなぎ", label: "スタッフD", color: "#a323bd", bg: "#fbf0ff", border: "#e3b7f2" }
   ];
 
   function getCharacterName(item) {
@@ -4501,7 +4501,7 @@ function renderTodayPredictions(predictions) {
             '<div class="today-character-profile">' +
               '<div class="today-character-image-placeholder">画像枠</div>' +
               '<div>' +
-                '<div class="today-character-name">' + ch.name + '</div>' +
+               '<div class="today-character-name">' + ch.label + '</div>' +
                 '<div class="today-character-tag">本日の予想</div>' +
               '</div>' +
             '</div>' +
