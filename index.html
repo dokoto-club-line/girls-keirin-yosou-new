@@ -1522,6 +1522,19 @@
 .today-character-card { display:grid; grid-template-columns: minmax(112px, 40%) minmax(0, 60%); align-items:stretch; gap:6px; margin:6px 0; padding:6px; border:1px solid var(--char-border); border-radius:11px; background:var(--char-bg); box-sizing:border-box; }
 .today-character-profile { display:flex; align-items:center; gap:6px; min-width:0; }
 .today-character-image-placeholder { display:flex; align-items:center; justify-content:center; flex:0 0 46px; width:46px; height:54px; border-radius:8px; border:1px dashed var(--char-color); background:rgba(255,255,255,.72); color:var(--char-color); font-size:10px; font-weight:800; }
+.today-character-image-placeholder {
+  overflow: hidden;
+  box-sizing: border-box;
+}
+  .today-character-image-placeholder img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  object-position: center;
+}    
 .today-character-name { display:inline-block; max-width:100%; padding:4px 7px; border-radius:20px; background:var(--char-color); color:#fff; font-size:12px; font-weight:900; white-space:nowrap; }
 .today-character-tag { margin-top:4px; color:var(--char-color); font-size:10px; font-weight:800; }
 .today-character-picks { min-width:0; padding-left:6px; border-left:1px solid var(--char-border); }
@@ -4302,11 +4315,11 @@ function renderTodayPredictions(predictions) {
     return;
   }
 
-      const characters = [
-    { name: "DOKOりん", label: "スタッフA", color: "#e91e78", bg: "#fff0f6", border: "#f7b4d2" },
-    { name: "DOKOめぐ", label: "スタッフB", color: "#f39800", bg: "#fff7e8", border: "#ffd98a" },
-    { name: "DOKOれお", label: "スタッフC", color: "#1685e8", bg: "#eef7ff", border: "#acd7ff" },
-    { name: "DOKOなぎ", label: "スタッフD", color: "#a323bd", bg: "#fbf0ff", border: "#e3b7f2" }
+     const characters = [
+    { name: "DOKOりん", label: "スタッフA", image: "dokorin.webp", color: "#e91e78", bg: "#fff0f6", border: "#f7b4d2" },
+    { name: "DOKOめぐ", label: "スタッフB", image: "dokomegu.webp", color: "#f39800", bg: "#fff7e8", border: "#ffd98a" },
+    { name: "DOKOれお", label: "スタッフC", image: "dokoreo.webp", color: "#1685e8", bg: "#eef7ff", border: "#acd7ff" },
+    { name: "DOKOなぎ", label: "スタッフD", image: "dokonagi.webp", color: "#a323bd", bg: "#fbf0ff", border: "#e3b7f2" }
   ];
 
   function getCharacterName(item) {
